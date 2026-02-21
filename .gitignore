@@ -12,3 +12,4 @@ pubspec.lock
 # Misc
 *.log
 .DS_Store
+APIKEY

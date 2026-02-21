@@ -52,6 +52,22 @@ void main() {
       expect(q['currentMember'], 'true');
     });
 
+    test('get() with both queryParams and CongressQueryParams merges both', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+      await client.get(
+        'bill',
+        {'custom': 'value'},
+        const CongressQueryParams(limit: 5),
+      );
+
+      final q = fake.lastRequestedUri!.queryParameters;
+      expect(q['api_key'], 'key');
+      expect(q['format'], 'json');
+      expect(q['custom'], 'value');
+      expect(q['limit'], '5');
+    });
+
     test('get() on 200 returns decoded JSON', () async {
       const body = '{"bills":[{"number":1,"title":"Test"}]}';
       final fake = FakeHttpClient(responseBody: body);
