@@ -1,0 +1,7 @@
+# Congress API Dart/Flutter module - tool versions managed by mise
+# Install mise: https://mise.jdx.dev/getting-started.html
+# Then run: mise install
+
+[tools]
+dart = "3.6.0"
+flutter = "3.24.0"
