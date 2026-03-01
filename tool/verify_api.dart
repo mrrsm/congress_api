@@ -96,6 +96,24 @@ void main(List<String> args) async {
     print('getBill: $e');
   }
 
+  try {
+    // API expects lowercase type; client must send 'hr' even when caller passes 'HR'.
+    final bill = await client.getBill(118, 'HR', 3076);
+    final data = bill['bill'] ?? bill;
+    if (data is! Map) {
+      errors.add('getBill(118, HR, 3076) [uppercase]: no bill object');
+    } else {
+      final num = data['number'];
+      if (num != 3076 && num != '3076') {
+        errors.add('getBill(118, HR, 3076): expected number 3076, got $num');
+      }
+    }
+    print('getBill(118, HR, 3076) [uppercase type]: OK');
+  } catch (e) {
+    errors.add('getBill(uppercase type): $e');
+    print('getBill(uppercase type): $e');
+  }
+
   if (errors.isNotEmpty) {
     print('\nErrors (${errors.length}):');
     for (final e in errors) print('  $e');

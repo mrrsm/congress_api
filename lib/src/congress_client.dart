@@ -48,6 +48,9 @@ class CongressApiClient {
 
   Map<String, String> _qp(CongressQueryParams? p) => p?.toMap() ?? {};
 
+  /// Congress API expects type/chamber path segments in lowercase.
+  static String _lc(String value) => value.toLowerCase();
+
   // ——— Bill ———
   Future<Map<String, dynamic>> getBills([CongressQueryParams? params]) =>
       get('bill', _qp(params));
@@ -63,7 +66,7 @@ class CongressApiClient {
     String billType, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType', _qp(params));
+      get('bill/$congress/${_lc(billType)}', _qp(params));
 
   Future<Map<String, dynamic>> getBill(
     int congress,
@@ -71,7 +74,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber', _qp(params));
 
   Future<Map<String, dynamic>> getBillActions(
     int congress,
@@ -79,7 +82,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/actions', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/actions', _qp(params));
 
   Future<Map<String, dynamic>> getBillAmendments(
     int congress,
@@ -87,7 +90,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/amendments', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/amendments', _qp(params));
 
   Future<Map<String, dynamic>> getBillCommittees(
     int congress,
@@ -95,7 +98,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/committees', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/committees', _qp(params));
 
   Future<Map<String, dynamic>> getBillCosponsors(
     int congress,
@@ -103,7 +106,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/cosponsors', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/cosponsors', _qp(params));
 
   Future<Map<String, dynamic>> getBillRelatedBills(
     int congress,
@@ -111,7 +114,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/relatedbills', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/relatedbills', _qp(params));
 
   Future<Map<String, dynamic>> getBillSubjects(
     int congress,
@@ -119,7 +122,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/subjects', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/subjects', _qp(params));
 
   Future<Map<String, dynamic>> getBillSummaries(
     int congress,
@@ -127,7 +130,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/summaries', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/summaries', _qp(params));
 
   Future<Map<String, dynamic>> getBillText(
     int congress,
@@ -135,7 +138,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/text', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/text', _qp(params));
 
   Future<Map<String, dynamic>> getBillTitles(
     int congress,
@@ -143,7 +146,7 @@ class CongressApiClient {
     int billNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('bill/$congress/$billType/$billNumber/titles', _qp(params));
+      get('bill/$congress/${_lc(billType)}/$billNumber/titles', _qp(params));
 
   // ——— Law ———
   Future<Map<String, dynamic>> getLaws(int congress, [CongressQueryParams? params]) =>
@@ -154,7 +157,7 @@ class CongressApiClient {
     String lawType, [
     CongressQueryParams? params,
   ]) =>
-      get('law/$congress/$lawType', _qp(params));
+      get('law/$congress/${_lc(lawType)}', _qp(params));
 
   Future<Map<String, dynamic>> getLaw(
     int congress,
@@ -162,7 +165,7 @@ class CongressApiClient {
     int lawNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('law/$congress/$lawType/$lawNumber', _qp(params));
+      get('law/$congress/${_lc(lawType)}/$lawNumber', _qp(params));
 
   // ——— Amendment ———
   Future<Map<String, dynamic>> getAmendments([CongressQueryParams? params]) =>
@@ -179,7 +182,7 @@ class CongressApiClient {
     String amendmentType, [
     CongressQueryParams? params,
   ]) =>
-      get('amendment/$congress/$amendmentType', _qp(params));
+      get('amendment/$congress/${_lc(amendmentType)}', _qp(params));
 
   Future<Map<String, dynamic>> getAmendment(
     int congress,
@@ -187,7 +190,7 @@ class CongressApiClient {
     String amendmentNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('amendment/$congress/$amendmentType/$amendmentNumber', _qp(params));
+      get('amendment/$congress/${_lc(amendmentType)}/$amendmentNumber', _qp(params));
 
   Future<Map<String, dynamic>> getAmendmentActions(
     int congress,
@@ -196,7 +199,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'amendment/$congress/$amendmentType/$amendmentNumber/actions',
+          'amendment/$congress/${_lc(amendmentType)}/$amendmentNumber/actions',
           _qp(params));
 
   Future<Map<String, dynamic>> getAmendmentCosponsors(
@@ -206,7 +209,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'amendment/$congress/$amendmentType/$amendmentNumber/cosponsors',
+          'amendment/$congress/${_lc(amendmentType)}/$amendmentNumber/cosponsors',
           _qp(params));
 
   Future<Map<String, dynamic>> getAmendmentAmendments(
@@ -216,7 +219,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'amendment/$congress/$amendmentType/$amendmentNumber/amendments',
+          'amendment/$congress/${_lc(amendmentType)}/$amendmentNumber/amendments',
           _qp(params));
 
   Future<Map<String, dynamic>> getAmendmentText(
@@ -226,7 +229,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'amendment/$congress/$amendmentType/$amendmentNumber/text',
+          'amendment/$congress/${_lc(amendmentType)}/$amendmentNumber/text',
           _qp(params));
 
   // ——— Summaries ———
@@ -335,7 +338,7 @@ class CongressApiClient {
     String chamber, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber', _qp(params));
+      get('committee/${_lc(chamber)}', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteesByCongress(
     int congress, [
@@ -348,55 +351,55 @@ class CongressApiClient {
     String chamber, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$congress/$chamber', _qp(params));
+      get('committee/$congress/${_lc(chamber)}', _qp(params));
 
   Future<Map<String, dynamic>> getCommittee(
     String chamber,
     String committeeCode,
   ) =>
-      get('committee/$chamber/$committeeCode');
+      get('committee/${_lc(chamber)}/$committeeCode');
 
   Future<Map<String, dynamic>> getCommitteeByCongress(
     int congress,
     String chamber,
     String committeeCode,
   ) =>
-      get('committee/$congress/$chamber/$committeeCode');
+      get('committee/$congress/${_lc(chamber)}/$committeeCode');
 
   Future<Map<String, dynamic>> getCommitteeBills(
     String chamber,
     String committeeCode, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber/$committeeCode/bills', _qp(params));
+      get('committee/${_lc(chamber)}/$committeeCode/bills', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeReports(
     String chamber,
     String committeeCode, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber/$committeeCode/reports', _qp(params));
+      get('committee/${_lc(chamber)}/$committeeCode/reports', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeNominations(
     String chamber,
     String committeeCode, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber/$committeeCode/nominations', _qp(params));
+      get('committee/${_lc(chamber)}/$committeeCode/nominations', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeHouseCommunications(
     String chamber,
     String committeeCode, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber/$committeeCode/house-communication', _qp(params));
+      get('committee/${_lc(chamber)}/$committeeCode/house-communication', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeSenateCommunications(
     String chamber,
     String committeeCode, [
     CongressQueryParams? params,
   ]) =>
-      get('committee/$chamber/$committeeCode/senate-communication', _qp(params));
+      get('committee/${_lc(chamber)}/$committeeCode/senate-communication', _qp(params));
 
   // ——— Committee report ———
   Future<Map<String, dynamic>> getCommitteeReportsList([
@@ -415,14 +418,14 @@ class CongressApiClient {
     String reportType, [
     CongressQueryParams? params,
   ]) =>
-      get('committee-report/$congress/$reportType', _qp(params));
+      get('committee-report/$congress/${_lc(reportType)}', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeReport(
     int congress,
     String reportType,
     int reportNumber,
   ) =>
-      get('committee-report/$congress/$reportType/$reportNumber');
+      get('committee-report/$congress/${_lc(reportType)}/$reportNumber');
 
   Future<Map<String, dynamic>> getCommitteeReportText(
     int congress,
@@ -431,7 +434,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'committee-report/$congress/$reportType/$reportNumber/text',
+          'committee-report/$congress/${_lc(reportType)}/$reportNumber/text',
           _qp(params));
 
   // ——— Committee print ———
@@ -451,14 +454,14 @@ class CongressApiClient {
     String chamber, [
     CongressQueryParams? params,
   ]) =>
-      get('committee-print/$congress/$chamber', _qp(params));
+      get('committee-print/$congress/${_lc(chamber)}', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteePrint(
     int congress,
     String chamber,
     int jacketNumber,
   ) =>
-      get('committee-print/$congress/$chamber/$jacketNumber');
+      get('committee-print/$congress/${_lc(chamber)}/$jacketNumber');
 
   Future<Map<String, dynamic>> getCommitteePrintText(
     int congress,
@@ -467,7 +470,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'committee-print/$congress/$chamber/$jacketNumber/text',
+          'committee-print/$congress/${_lc(chamber)}/$jacketNumber/text',
           _qp(params));
 
   // ——— Committee meeting ———
@@ -487,14 +490,14 @@ class CongressApiClient {
     String chamber, [
     CongressQueryParams? params,
   ]) =>
-      get('committee-meeting/$congress/$chamber', _qp(params));
+      get('committee-meeting/$congress/${_lc(chamber)}', _qp(params));
 
   Future<Map<String, dynamic>> getCommitteeMeeting(
     int congress,
     String chamber,
     String eventId,
   ) =>
-      get('committee-meeting/$congress/$chamber/$eventId');
+      get('committee-meeting/$congress/${_lc(chamber)}/$eventId');
 
   // ——— Hearing ———
   Future<Map<String, dynamic>> getHearings([CongressQueryParams? params]) =>
@@ -511,7 +514,7 @@ class CongressApiClient {
     String chamber, [
     CongressQueryParams? params,
   ]) =>
-      get('hearing/$congress/$chamber', _qp(params));
+      get('hearing/$congress/${_lc(chamber)}', _qp(params));
 
   Future<Map<String, dynamic>> getHearing(
     int congress,
@@ -519,7 +522,7 @@ class CongressApiClient {
     int jacketNumber, [
     CongressQueryParams? params,
   ]) =>
-      get('hearing/$congress/$chamber/$jacketNumber', _qp(params));
+      get('hearing/$congress/${_lc(chamber)}/$jacketNumber', _qp(params));
 
   // ——— Congressional record ———
   Future<Map<String, dynamic>> getCongressionalRecord([
@@ -602,7 +605,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'house-communication/$congress/$communicationType',
+          'house-communication/$congress/${_lc(communicationType)}',
           _qp(params));
 
   Future<Map<String, dynamic>> getHouseCommunication(
@@ -611,7 +614,7 @@ class CongressApiClient {
     int communicationNumber,
   ) =>
       get(
-          'house-communication/$congress/$communicationType/$communicationNumber');
+          'house-communication/$congress/${_lc(communicationType)}/$communicationNumber');
 
   // ——— House requirement ———
   Future<Map<String, dynamic>> getHouseRequirements([
@@ -648,7 +651,7 @@ class CongressApiClient {
     CongressQueryParams? params,
   ]) =>
       get(
-          'senate-communication/$congress/$communicationType',
+          'senate-communication/$congress/${_lc(communicationType)}',
           _qp(params));
 
   Future<Map<String, dynamic>> getSenateCommunication(
@@ -657,7 +660,7 @@ class CongressApiClient {
     int communicationNumber,
   ) =>
       get(
-          'senate-communication/$congress/$communicationType/$communicationNumber');
+          'senate-communication/$congress/${_lc(communicationType)}/$communicationNumber');
 
   // ——— Nomination ———
   Future<Map<String, dynamic>> getNominations([CongressQueryParams? params]) =>

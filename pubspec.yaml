@@ -1,6 +1,6 @@
 name: congress_api
 description: A Dart client for the Congress.gov API (https://api.congress.gov/). Use in Dart or Flutter apps to access bills, members, committees, votes, and other legislative data.
-version: 1.0.0
+version: 1.1.0
 repository: https://github.com/mrrsm/congress_api
 documentation: https://github.com/mrrsm/congress_api#readme
 issue_tracker: https://github.com/mrrsm/congress_api/issues

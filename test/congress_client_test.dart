@@ -114,6 +114,17 @@ void main() {
       expect(fake.lastRequestedUri!.path, contains('bill/118/hr/3076'));
     });
 
+    test('getBill() sends billType as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getBill(118, 'HR', 3076);
+      expect(fake.lastRequestedUri!.path, contains('bill/118/hr/3076'));
+
+      await client.getBillsByCongressAndType(119, 'HJRES');
+      expect(fake.lastRequestedUri!.path, contains('bill/119/hjres'));
+    });
+
     test('getMembersByCongress() includes path and optional params', () async {
       final fake = FakeHttpClient(responseBody: '{"members":[]}');
       final client = CongressApiClient('key', client: fake);
@@ -142,6 +153,17 @@ void main() {
       await client.getCommittee('house', 'hspw00');
 
       expect(fake.lastRequestedUri!.path, contains('committee/house/hspw00'));
+    });
+
+    test('getCommittee() sends chamber as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getCommittee('House', 'hspw00');
+      expect(fake.lastRequestedUri!.path, contains('committee/house/hspw00'));
+
+      await client.getCommitteesByChamber('SENATE');
+      expect(fake.lastRequestedUri!.path, contains('committee/senate'));
     });
 
     test('getHouseVote() builds congress/session/voteNumber path', () async {
@@ -183,6 +205,51 @@ void main() {
       expect(
         fake.lastRequestedUri!.path,
         contains('amendment/117/samdt/2137'),
+      );
+    });
+
+    test('getAmendment() sends amendmentType as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getAmendment(117, 'SAMDT', '2137');
+
+      expect(
+        fake.lastRequestedUri!.path,
+        contains('amendment/117/samdt/2137'),
+      );
+    });
+
+    test('getLaw() sends lawType as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getLaw(118, 'PL', 117);
+
+      expect(fake.lastRequestedUri!.path, contains('law/118/pl/117'));
+    });
+
+    test('getCommitteeReport() sends reportType as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getCommitteeReport(118, 'HRPT', 1);
+
+      expect(
+        fake.lastRequestedUri!.path,
+        contains('committee-report/118/hrpt/1'),
+      );
+    });
+
+    test('getHouseCommunication() sends communicationType as lowercase to API', () async {
+      final fake = FakeHttpClient(responseBody: '{}');
+      final client = CongressApiClient('key', client: fake);
+
+      await client.getHouseCommunication(118, 'EC', 1);
+
+      expect(
+        fake.lastRequestedUri!.path,
+        contains('house-communication/118/ec/1'),
       );
     });
   });
